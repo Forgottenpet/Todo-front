@@ -1,56 +1,189 @@
-# Welcome to your Expo app 👋
+# EduTask Todo Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicacion movil de gestion de tareas desarrollada con React Native y Expo. Permite registrar usuarios, iniciar sesion, crear listas de tareas, administrar tareas, completar pendientes, buscar por filtros y cerrar sesion.
 
-## Get started
+El frontend consume un backend propio deployado en Railway y protege las peticiones usando Firebase Authentication. El token de Firebase se envia al backend como `Authorization: Bearer <token>` mediante interceptors de Axios.
 
-1. Install dependencies
+## Tecnologias Utilizadas
 
-   ```bash
-   npm install
-   ```
+- Expo SDK 56
+- React Native
+- Expo Router
+- TypeScript
+- Firebase Authentication
+- Axios
+- NativeWind
+- Gluestack UI
+- Railway para el backend
 
-2. Start the app
+## Funcionalidades
 
-   ```bash
-   npx expo start
-   ```
+- Login con Firebase Authentication.
+- Registro de usuarios.
+- Persistencia de sesion.
+- Proteccion basica de rutas.
+- Home con listas de tareas.
+- CRUD de listas.
+- Detalle de lista con tareas y progreso.
+- CRUD de tareas.
+- Completar y reabrir tareas desde checkbox.
+- Busqueda por texto, prioridad, estado y fecha.
+- Calendario popup para seleccionar fechas.
+- Profile / About con informacion del usuario y estadisticas.
+- Logout funcional.
+- Manejo visual de errores y estados de carga.
+- Componentes reutilizables.
+- Conexion a backend deployado.
 
-In the output, you'll find options to open the app in a
+## Estructura Del Proyecto
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```txt
+src/
+  app/             Pantallas y rutas con Expo Router
+  components/      Componentes reutilizables
+  constants/       Colores, opciones e informacion fija
+  contexts/        AuthProvider y estado global de sesion
+  hooks/           Hooks personalizados
+  services/        Axios, Firebase y servicios HTTP
+  types/           Tipos TypeScript
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Instalacion
 
-### Other setup steps
+Requisitos recomendados:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Node.js 22.13 o superior
+- Yarn
+- Expo CLI mediante `npx expo`
+- Expo Go, emulador Android, simulador iOS o navegador web
 
-## Learn more
+Instalar dependencias:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+yarn install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Variables De Entorno
 
-## Join the community
+Crear un archivo `.env` en la raiz del proyecto con estas variables:
 
-Join our community of developers creating universal apps.
+```env
+EXPO_PUBLIC_API_URL=https://todo-production-11ab.up.railway.app
+EXPO_PUBLIC_FIREBASE_API_KEY=tu_api_key
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=tu_auth_domain
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=tu_project_id
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=tu_storage_bucket
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=tu_messaging_sender_id
+EXPO_PUBLIC_FIREBASE_APP_ID=tu_app_id
+EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID=tu_measurement_id
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Notas:
+
+- `EXPO_PUBLIC_API_URL` apunta al backend deployado.
+- Las variables `EXPO_PUBLIC_FIREBASE_*` corresponden a la configuracion web del proyecto Firebase.
+- Si se cambia el `.env`, reiniciar Expo con cache limpia.
+
+## Como Ejecutar El Proyecto
+
+Iniciar Expo:
+
+```bash
+yarn start
+```
+
+Iniciar con cache limpia:
+
+```bash
+npx expo start -c
+```
+
+Ejecutar en Android:
+
+```bash
+yarn android
+```
+
+Ejecutar en iOS:
+
+```bash
+yarn ios
+```
+
+Ejecutar en web:
+
+```bash
+yarn web
+```
+
+## Links Deployados
+
+Backend en Railway:
+
+```txt
+https://todo-production-11ab.up.railway.app
+```
+
+No se incluye deploy web porque el proyecto web era opcional y no fue desarrollado para esta entrega.
+
+## Usuarios De Prueba
+
+La aplicacion permite crear usuarios desde la pantalla de registro.
+
+Para probar:
+
+1. Abrir la app.
+2. Entrar a `Create one`.
+3. Registrar nombre, correo y una contrasena valida.
+4. Iniciar sesion con ese usuario.
+
+Requisitos de contrasena:
+
+- Minimo 8 caracteres.
+- Una letra mayuscula.
+- Un numero.
+- Un caracter especial.
+
+## Flujo Recomendado Para Evaluacion
+
+1. Registrar usuario o iniciar sesion.
+2. Crear una lista.
+3. Editar la lista.
+4. Crear una tarea dentro de la lista.
+5. Editar la tarea.
+6. Completar la tarea desde el checkbox.
+7. Buscar tareas o listas desde Search.
+8. Eliminar una tarea.
+9. Eliminar una lista.
+10. Revisar Profile / About.
+11. Cerrar sesion.
+
+## Validacion Tecnica
+
+Verificar TypeScript:
+
+```bash
+yarn tsc --noEmit
+```
+
+Lint:
+
+```bash
+yarn lint
+```
+
+## Backend
+
+El backend debe permanecer activo durante la evaluacion porque el frontend consume sus endpoints para:
+
+- Login/register sincronizado con Firebase.
+- Listas de tareas.
+- Tareas.
+- Busqueda.
+- Autorizacion mediante token.
+
+URL del backend:
+
+```txt
+https://todo-production-11ab.up.railway.app
+```
